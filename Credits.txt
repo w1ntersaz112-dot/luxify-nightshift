@@ -1,0 +1,76 @@
+Luxify NightShift / Pacific Coast. Adapted models, new materials, quantization and lighting.
+Ferrari 458 Italia by vicent091036, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6 via https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf
+Aventador via https://github.com/moizahmad418/aventador-3d-configurator (repository license above).
+Kenney City Kit Commercial, City Kit Roads, Car Kit, CC0, https://kenney.nl via https://github.com/shorepine/kenney
+Turbo Spooling and Blow Off.WAV by EwanPenman11, CC0, https://freesound.org/people/EwanPenman11/sounds/659544/
+Racing car engine sound loops by domasx2, CC0, https://opengameart.org/content/racing-car-engine-sound-loops
+
+2020 BMW M8 Coupe
+Outlaw Games™ (https://sketchfab.com/WarEntertainment)
+https://sketchfab.com/3d-models/2020-bmw-m8-coupe-f69bc7c528804552b2ff032d7c1e9fb4
+CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
+Adapted meshes, LODs, replacement materials.
+BMW X6M Competition Assetto | www.vecarz.com
+vecarz (https://sketchfab.com/heynic)
+https://sketchfab.com/3d-models/bmw-x6m-competition-assetto-wwwvecarzcom-3979a908081948e0971f5a5380b60a0f
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Adapted meshes, LODs, replacement materials.
+TOYOTA SUPRA MK4 (A80)
+temich (https://sketchfab.com/temich_)
+https://sketchfab.com/3d-models/toyota-supra-mk4-a80-61d402d6de904374bfe5a98907c85b1d
+CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
+Adapted meshes, LODs, replacement materials.
+MIT License
+
+Copyright (c) 2018 moizahmad418
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+2022 BMW M5 CS
+Ddiaz Design (https://sketchfab.com/ddiaz-design)
+https://sketchfab.com/3d-models/2022-bmw-m5-cs-dc34c3fd9056460da48317ce0ff6b998
+CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
+Adapted geometry, materials and wheel pivots. Adapted model under the same license.
+Bugatti Tourbillon 2026 | www.vecarz.com
+vecarz (https://sketchfab.com/heynic)
+https://sketchfab.com/3d-models/bugatti-tourbillon-2026-wwwvecarzcom-c18b3cc96c6342d5a22315289f901706
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Adapted geometry, materials and wheel pivots. Adapted model under the same license.
