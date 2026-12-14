@@ -69,8 +69,9 @@ Ddiaz Design (https://sketchfab.com/ddiaz-design)
 https://sketchfab.com/3d-models/2022-bmw-m5-cs-dc34c3fd9056460da48317ce0ff6b998
 CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
 Adapted geometry, materials and wheel pivots. Adapted model under the same license.
-Bugatti Tourbillon 2026 | www.vecarz.com — adapted exterior, interior, steering and gauges. Shared cockpit across all four cars.
+Bugatti Tourbillon 2026 | www.vecarz.com — adapted exterior, interior, steering and gauges. Tourbillon cockpit only.
 vecarz (https://sketchfab.com/heynic)
 https://sketchfab.com/3d-models/bugatti-tourbillon-2026-wwwvecarzcom-c18b3cc96c6342d5a22315289f901706
 CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
 Adapted geometry, materials and wheel pivots. Adapted model under the same license.
+Ferrari emblem — Simple Icons https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/ferrari.svg
