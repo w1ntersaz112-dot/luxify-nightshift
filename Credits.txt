@@ -80,3 +80,10 @@ Free McLaren P1 GTR by ALIEEEN https://sketchfab.com/3d-models/none-d805bec04cf5
 Mercedes-Benz GLE-class (W166) by Savelliy 07 https://sketchfab.com/3d-models/none-1038fbd56eef423cbfd9370008d7dd8f CC Attribution via Objaverse. Adapted geometry, wheel pivots and materials.
 Mercedes G63 AMG Mansory by RADMATTER12 https://sketchfab.com/3d-models/none-c92158ae4faf422e870319d0e92703ac CC Attribution via Objaverse. Adapted geometry, wheel pivots and materials.
 Grozny footprints © OpenStreetMap contributors https://www.openstreetmap.org/copyright via OpenFreeMap https://openfreemap.org/ and OpenMapTiles https://openmaptiles.org/. Derived database grozny-data.json available under ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/ . Adapted placement, heights and geometry.
+
+Grozny centre revision
+Building footprints, heights and street / path geometry © OpenStreetMap contributors
+https://www.openstreetmap.org/copyright via OpenFreeMap https://openfreemap.org/ and OpenMapTiles https://openmaptiles.org/
+The derived centre.json database is distributed under ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/
+Local coordinates are expressed in metres across and along the adapted racing route. Each building has a height and polygon. Paths contain start and end coordinates and width. Towers contain centre coordinates and height.
+The mosque and tower details are custom game reconstructions. The course is adapted for driving and does not reproduce the entire street network.
