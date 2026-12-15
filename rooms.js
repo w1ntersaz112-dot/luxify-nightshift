@@ -113,7 +113,7 @@ window.LuxRooms = {
    guests.forEach((c,id)=>send(c,{...msg,id}))
   }
   function pose(a){
-   return Array.isArray(a)&&a.length===10&&a.every(Number.isFinite)&&a[0]>=0&&a[0]<=30000&&Math.abs(a[1])<=11&&a[2]>=0&&a[2]<130&&Math.abs(a[3])<=1&&Number.isInteger(a[4])&&a[4]>=0&&a[4]<=6&&Number.isInteger(a[5])&&a[5]>=0&&a[5]<=5&&a[6]>=0&&a[6]<=1&&Number.isSafeInteger(a[7])&&a[7]>0&&Math.abs(a[8])<130&&Math.abs(a[9])<=.5
+   return Array.isArray(a)&&(a.length===10||(a.length===11&&typeof a[10]==="string"&&a[10].length<=12))&&a.slice(0,10).every(Number.isFinite)&&a[0]>=0&&a[0]<=30000&&Math.abs(a[1])<=11&&a[2]>=0&&a[2]<130&&Math.abs(a[3])<=2.4&&Number.isInteger(a[4])&&a[4]>=0&&a[4]<=6&&Number.isInteger(a[5])&&a[5]>=0&&a[5]<=5&&a[6]>=0&&a[6]<=1&&Number.isSafeInteger(a[7])&&a[7]>0&&Math.abs(a[8])<200&&Math.abs(a[9])<=.5
   }
   function update(id,a){
    if(!started||!pose(a))return
@@ -121,12 +121,16 @@ window.LuxRooms = {
    poses.set(id,[id,...a])
    if(a[0]>=30000&&!places.has(id)){places.add(id);all({type:'result',id,place:++finish})}
   }
-  function begin(track){
+  let epoch=0
+  const clock=m=>({type:'clock',echo:m.echo,time:(performance.now()-epoch)/1000})
+  function begin({track,two,density}){
+   const seed=Math.floor(Math.random()*1000000)
+   epoch=performance.now()+3000
    if(started||!guests.size)return
    started=true
    let lane=0
-   push({type:'start',track,lane:lane++})
-   for(const c of guests.values())send(c,{type:'start',track,lane:lane++})
+   push({type:'start',track,two,density,seed,lane:lane++})
+   for(const c of guests.values())send(c,{type:'start',track,two,density,seed,lane:lane++})
    interval=setInterval(()=>all({type:'cars',poses:[...poses.values()]}),50)
   }
   function accept(c){
@@ -137,6 +141,7 @@ window.LuxRooms = {
     id=next++;guests.set(id,c);lobby()
    })
    c.on('data',a=>{
+    if(started&&guests.has(id)&&a?.type==='sync'&&Number.isFinite(a.echo)){send(c,clock(a));return}
     if(!guests.has(id)||performance.now()-last<12)return
     last=performance.now();update(id,a)
    })
@@ -154,6 +159,7 @@ window.LuxRooms = {
    if(m.type==='lobby'&&!started&&m.host===1&&valid(m.id)&&valid(m.count)&&m.count<=4)push(m)
    if(m.type==='start'&&!started&&valid(m.lane)&&m.lane<=3){started=true;push(m)}
    if(!started)return
+   if(m.type==='clock'&&Number.isFinite(m.echo)&&Number.isFinite(m.time))push(m)
    if(m.type==='cars'&&Array.isArray(m.poses)&&m.poses.length<=4&&m.poses.every(a=>Array.isArray(a)&&valid(a[0])&&pose(a.slice(1))))push(m)
    if(m.type==='left'&&valid(m.id)||m.type==='result'&&valid(m.id)&&valid(m.place)&&m.place<=4)push(m)
   }
@@ -187,7 +193,8 @@ window.LuxRooms = {
    send_text(s){
     const m=JSON.parse(s)
     if(!hosting)send(host,m)
-    else if(m.type==='go')begin(m.track)
+    else if(m.type==='go')begin(m)
+    else if(m.type==='sync')push(clock(m))
     else update(1,m)
    }}
  }

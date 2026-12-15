@@ -80,3 +80,17 @@ Free McLaren P1 GTR by ALIEEEN https://sketchfab.com/3d-models/none-d805bec04cf5
 Mercedes-Benz GLE-class (W166) by Savelliy 07 https://sketchfab.com/3d-models/none-1038fbd56eef423cbfd9370008d7dd8f CC Attribution via Objaverse. Adapted geometry, wheel pivots and materials.
 Mercedes G63 AMG Mansory by RADMATTER12 https://sketchfab.com/3d-models/none-c92158ae4faf422e870319d0e92703ac CC Attribution via Objaverse. Adapted geometry, wheel pivots and materials.
 Grozny footprints © OpenStreetMap contributors https://www.openstreetmap.org/copyright via OpenFreeMap https://openfreemap.org/ and OpenMapTiles https://openmaptiles.org/. Derived database grozny-data.json available under ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/ . Adapted placement, heights and geometry.
+
+Heart of Chechnya and Grozny City, generated meshes from © OpenStreetMap contributors. https://www.openstreetmap.org/relation/6012185  Derived data central11.json under ODbL 1.0, local coordinates in metres.
+
+Engine audio edits – Wikimedia Commons, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Filtered, cut, looped, pitch-shifted and mixed for game playback. In game order. Chiron substitutes for Tourbillon, CLS for GLE.
+0 Super Cars for you (YouTube) https://commons.wikimedia.org/wiki/File:Lamborghini_Aventador_-_engine_and_exhaust_sound_%28YouTube_oMKxhIcSmZs%29.opus
+1 TvdL Films (YouTube) https://commons.wikimedia.org/wiki/File:Ferrari_458_Speciale_-_engine_and_exhaust_sound_%28YouTube_nltPXKAN6BI%29.opus
+2 mjrk.39 (YouTube) https://commons.wikimedia.org/wiki/File:BMW_M5_F90_-_engine_and_exhaust_sound_%28YouTube_GMtRzIc0tP4%29.opus
+3 aTOz (YouTube) https://commons.wikimedia.org/wiki/File:Bugatti_Chiron_-_engine_and_exhaust_sound_%28YouTube_BtBU0O3j_ZE%29.opus
+4 Alfisti J (YouTube) https://commons.wikimedia.org/wiki/File:McLaren_P1_-_engine_and_exhaust_sound_%28YouTube_M1xuT1ue10c%29.opus
+5 FiExhaust (YouTube) https://commons.wikimedia.org/wiki/File:Mercedes-Benz_CLS_53_AMG_%28C257%29_with_Fi_Exhaust_system_-_engine_and_exhaust_sound_%28YouTube_tElmH2nFwbY%29.opus
+6 DEXi (YouTube) https://commons.wikimedia.org/wiki/File:Mercedes-Benz_G63_-_engine_and_exhaust_sound_%28YouTube_gQpcuxAI_6U%29.opus
+
+V14: Ferrari, Bugatti and G63 steady engine layers resynthesized from recording spectra. Home background generated for Luxify NightShift. Menu preview images captured in Godot.
