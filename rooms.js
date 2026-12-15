@@ -1,9 +1,6 @@
 // Host runs the race room. PeerJS provides discovery and WebRTC transport.
 window.LuxRooms = {
- open(code, hosting, nickname='') {
-  const clean=v=>typeof v==='string'?v.slice(0,12).replace(/[^а-яА-ЯёЁӀӏa-zA-Z0-9 ._-]/gu,'').trim():''
-  const names={1:clean(nickname)}
-  let introduced=false
+ open(code, hosting) {
   let state=0, reason='', queue=[], next=2, started=false, finish=0, interval, host, deadline
   const guests=new Map(), poses=new Map(), places=new Set()
   const name='luxify-ns7-'+code
@@ -111,7 +108,7 @@ window.LuxRooms = {
   function send(c,m){if(c?.open && c.bufferSize<12)c.send(m)}
   function all(m){push(m);for(const c of guests.values())send(c,m)}
   function lobby(){
-   const msg={type:'lobby',names:{...names},host:1,count:guests.size+1}
+   const msg={type:'lobby',host:1,count:guests.size+1}
    push({...msg,id:1})
    guests.forEach((c,id)=>send(c,{...msg,id}))
   }
@@ -128,8 +125,8 @@ window.LuxRooms = {
    if(started||!guests.size)return
    started=true
    let lane=0
-   push({type:'start',names:{...names},track,lane:lane++})
-   for(const c of guests.values())send(c,{type:'start',names:{...names},track,lane:lane++})
+   push({type:'start',track,lane:lane++})
+   for(const c of guests.values())send(c,{type:'start',track,lane:lane++})
    interval=setInterval(()=>all({type:'cars',poses:[...poses.values()]}),50)
   }
   function accept(c){
@@ -140,15 +137,12 @@ window.LuxRooms = {
     id=next++;guests.set(id,c);lobby()
    })
    c.on('data',a=>{
-    if(guests.has(id)&&!started&&a?.type==='nick'&&!(id in names)){
-     names[id]=clean(a.nick);lobby();return
-    }
     if(!guests.has(id)||performance.now()-last<12)return
     last=performance.now();update(id,a)
    })
    const drop=()=>{
     if(!guests.delete(id)||state===3)return
-    delete names[id];poses.delete(id)
+    poses.delete(id)
     if(started)all({type:'left',id});else lobby()
    }
    c.on('close',drop);c.on('error',drop)
@@ -157,10 +151,7 @@ window.LuxRooms = {
    if(!m||typeof m!=='object')return
    const valid=n=>Number.isSafeInteger(n)&&n>0&&n<1000000
    if(m.type==='busy'){close('Комната заполнена или заезд начался');return}
-   if(m.type==='lobby'&&!started&&m.host===1&&valid(m.id)&&valid(m.count)&&m.count<=4){
-    push(m)
-    if(!introduced){introduced=true;send(host,{type:'nick',nick:clean(nickname)})}
-   }
+   if(m.type==='lobby'&&!started&&m.host===1&&valid(m.id)&&valid(m.count)&&m.count<=4)push(m)
    if(m.type==='start'&&!started&&valid(m.lane)&&m.lane<=3){started=true;push(m)}
    if(!started)return
    if(m.type==='cars'&&Array.isArray(m.poses)&&m.poses.length<=4&&m.poses.every(a=>Array.isArray(a)&&valid(a[0])&&pose(a.slice(1))))push(m)
