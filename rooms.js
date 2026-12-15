@@ -113,7 +113,7 @@ window.LuxRooms = {
    guests.forEach((c,id)=>send(c,{...msg,id}))
   }
   function pose(a){
-   return Array.isArray(a)&&a.length===10&&a.every(Number.isFinite)&&a[0]>=0&&a[0]<=30000&&Math.abs(a[1])<=11&&a[2]>=0&&a[2]<130&&Math.abs(a[3])<=1&&Number.isInteger(a[4])&&a[4]>=0&&a[4]<=3&&Number.isInteger(a[5])&&a[5]>=0&&a[5]<=5&&a[6]>=0&&a[6]<=1&&Number.isSafeInteger(a[7])&&a[7]>0&&Math.abs(a[8])<130&&Math.abs(a[9])<=.5
+   return Array.isArray(a)&&a.length===10&&a.every(Number.isFinite)&&a[0]>=0&&a[0]<=30000&&Math.abs(a[1])<=11&&a[2]>=0&&a[2]<130&&Math.abs(a[3])<=1&&Number.isInteger(a[4])&&a[4]>=0&&a[4]<=6&&Number.isInteger(a[5])&&a[5]>=0&&a[5]<=5&&a[6]>=0&&a[6]<=1&&Number.isSafeInteger(a[7])&&a[7]>0&&Math.abs(a[8])<130&&Math.abs(a[9])<=.5
   }
   function update(id,a){
    if(!started||!pose(a))return
@@ -121,12 +121,12 @@ window.LuxRooms = {
    poses.set(id,[id,...a])
    if(a[0]>=30000&&!places.has(id)){places.add(id);all({type:'result',id,place:++finish})}
   }
-  function begin(){
+  function begin(track){
    if(started||!guests.size)return
    started=true
    let lane=0
-   push({type:'start',lane:lane++})
-   for(const c of guests.values())send(c,{type:'start',lane:lane++})
+   push({type:'start',track,lane:lane++})
+   for(const c of guests.values())send(c,{type:'start',track,lane:lane++})
    interval=setInterval(()=>all({type:'cars',poses:[...poses.values()]}),50)
   }
   function accept(c){
@@ -187,7 +187,7 @@ window.LuxRooms = {
    send_text(s){
     const m=JSON.parse(s)
     if(!hosting)send(host,m)
-    else if(m.type==='go')begin()
+    else if(m.type==='go')begin(m.track)
     else update(1,m)
    }}
  }
