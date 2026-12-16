@@ -1,4 +1,4 @@
-const LUX_PARTS={"index.pck":[59446992,["ls19-470edae3f92899.bin","ls19-47c5179747d8b9.bin","ls19-5bcfbd10f9c209.bin"]],"mobile.pck":[52586596,["ls19-1444b27e8059b4.bin","ls19-2c8e93e1241943.bin","ls19-b1f90f32fd0657.bin"]],"index.wasm":[38034280,["ls19-441d930a366469.bin","ls19-94c5e204d3cbd6.bin"]]};
+const LUX_PARTS={"index.pck":[59468452,["ls19-375d9764e9c52c.bin","ls19-4904b912162e7f.bin","ls19-61ed26d401a39e.bin"]],"mobile.pck":[52608056,["ls19-77fdc450ed6bd7.bin","ls19-208e9fffc262c2.bin","ls19-1843222769362c.bin"]],"index.wasm":[38034280,["ls19-441d930a366469.bin","ls19-94c5e204d3cbd6.bin"]]};
 // Stream the pieces directly into Godot's file loader, one request at a time.
 function luxFetch(file){
  const name=String(file).split('/').pop()
