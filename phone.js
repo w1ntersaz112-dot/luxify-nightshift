@@ -72,7 +72,7 @@
  document.addEventListener('fullscreenchange',fit)
  if(!navigator.maxTouchPoints || navigator.standalone || matchMedia('(display-mode: standalone)').matches)return
  async function enter(e){
-  if(e.pointerType==='mouse')return
+  if(e.pointerType==='mouse'||document.getElementById('lux-profile'))return
   window.removeEventListener('pointerup',enter,true)
   try {
    if(document.fullscreenEnabled)await root.requestFullscreen({navigationUI:'hide'})
@@ -174,7 +174,7 @@
     const src=context.createBufferSource(),gain=context.createGain(),pan=context.createPanner()
     pan.panningModel='equalpower'
     pan.distanceModel='inverse'
-    pan.refDistance=(slot<2||slot===6)?3:4.5
+    pan.refDistance=slot===7?18:((slot<2||slot===6)?3:4.5)
     pan.rolloffFactor=1.1
     gain.gain.value=0
     src.buffer=b
@@ -202,3 +202,60 @@
   }
  }
 })()
+
+;(function(){
+ if(!navigator.maxTouchPoints&&!window.luxMobile)return
+ let layer, result='', cleanup
+ const viewport=window.visualViewport
+ function close(){
+  cleanup?.();cleanup=null
+  layer?.remove();layer=null
+  result=''
+ }
+ function open(name){
+  close()
+  layer=document.createElement('div')
+  layer.id='lux-profile'
+  layer.style.cssText='position:fixed;inset:0;z-index:99997;background:#080b14ed;color:#fff;font:16px system-ui;overflow:auto;overscroll-behavior:contain;touch-action:pan-y'
+  layer.innerHTML=`<style>
+  #lux-profile form{box-sizing:border-box;width:min(94vw,420px);margin:auto;padding:16px 20px;border-radius:16px;background:#171820;border:1px solid #554637;box-shadow:0 12px 40px #0005}
+  #lux-profile label{display:block;color:#ff942f;font-size:13px;font-weight:800;letter-spacing:1px}
+  #lux-profile input{display:block;box-sizing:border-box;width:100%;margin:12px 0 5px;padding:10px 12px;color:white;font:600 19px system-ui;background:#0b0c11;border:1px solid #70645b;border-radius:8px;outline-color:#ff942f;user-select:text;-webkit-user-select:text;touch-action:auto}
+  #lux-profile small{font-size:12px;color:#ceced5}
+  #lux-profile footer{display:flex;gap:12px;margin-top:14px}
+  #lux-profile button{border:none;border-radius:9px;font:700 16px system-ui;min-height:44px;background:#303039;color:white;flex:1}
+  #lux-profile button[type=submit]{background:#ff942f;color:#151518;flex:2}
+  #lux-profile button:disabled{opacity:.42}
+  @media(max-height:300px){#lux-profile form{padding:8px 14px}}
+  </style><div style="display:flex;min-height:100%"><form autocomplete="off">
+  <label for="lux-nick">LUXIFY　 /　 НИК ПИЛОТА</label>
+  <input id="lux-nick" name="nickname" type="text" inputmode="text" enterkeyhint="done" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="12" placeholder="Твой ник">
+  <small>До 12 символов · Буквы, цифры, пробел и _ . -</small>
+  <footer><button type="button">Назад</button><button type="submit">Сохранить</button></footer>
+  </form></div>`
+  const field=layer.querySelector('input'), save=layer.querySelector('[type=submit]')
+  const valid=()=>/^[а-яёa-z0-9 _.\-]{1,12}$/i.test(field.value)&&field.value.trim().length>0
+  field.value=name
+  field.oninput=()=>{save.disabled=!valid()}
+  field.oninput()
+  layer.querySelector('form').onsubmit=e=>{e.preventDefault();if(valid()){result='+'+field.value.trim();field.blur()}}
+  layer.querySelector('[type=button]').onclick=()=>{result='-';field.blur()}
+  for(const type of ['keydown','keyup','keypress','touchstart','touchend','pointerdown','pointerup','mousedown','mouseup']){
+   layer.addEventListener(type,e=>{e.stopPropagation();if(e.key==='Escape')result='-'})
+  }
+  document.body.append(layer)
+  function fit(){
+   if(!layer||!viewport)return
+   layer.style.top=viewport.offsetTop+'px'
+   layer.style.height=viewport.height+'px'
+   layer.style.bottom='auto'
+  }
+  viewport?.addEventListener('resize',fit)
+  viewport?.addEventListener('scroll',fit)
+  cleanup=()=>{viewport?.removeEventListener('resize',fit);viewport?.removeEventListener('scroll',fit)}
+  fit()
+  field.focus({preventScroll:true})
+  field.select()
+ }
+ window.LuxProfile={open,close,read:()=>result}
+})();
