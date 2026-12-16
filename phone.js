@@ -1,3 +1,62 @@
+;(function(){
+ window.luxMobile=/Android|iPhone|iPod|iPad/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ let active=false, origin=null, value=0, stamp=-Infinity, angle, hint='', prompt, generation=0
+ const D=window.DeviceOrientationEvent
+ function orient(e){
+  if(!active||!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return
+  const rad=Math.PI/180, a=screen.orientation?.angle??window.orientation??0
+  if(angle!==a){origin=null;angle=a}
+  const x=Math.sin(e.gamma*rad)*Math.cos(e.beta*rad), y=Math.sin(e.beta*rad)
+  value=Math.asin(Math.max(-1,Math.min(1,x*Math.cos(a*rad)+y*Math.sin(a*rad))))/rad
+  if(origin===null)origin=value
+  stamp=performance.now()
+  hint='Датчик подключён'
+ }
+ function listen(){
+  active=true;hint='Ожидаем данные датчика'
+  window.addEventListener('deviceorientation',orient)
+ }
+ function disable(){
+  generation++;active=false;origin=null;stamp=-Infinity
+  prompt?.remove();prompt=null;hint=''
+  window.removeEventListener('deviceorientation',orient)
+ }
+ function enable(){
+  disable()
+  if(!D||!window.isSecureContext){hint='Нужны HTTPS и датчик наклона';return}
+  if(!D.requestPermission){listen();return}
+  const token=generation
+  const panel=prompt=document.createElement('div')
+  panel.style.cssText='position:fixed;inset:0;z-index:99999;background:#090a11bb;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap'
+  function button(text,primary,fn){
+   const b=document.createElement('button');b.textContent=text
+   b.style.cssText='padding:16px;border:0;border-radius:12px;background:'+(primary?'#ff942f;color:#15151a':'#303035;color:white')+';font:bold 16px system-ui'
+   b.onclick=fn;panel.append(b)
+  }
+  button('Разрешить наклон',true,async()=>{
+   try{
+    const ok=await D.requestPermission()
+    if(token!==generation)return
+    if(ok==='granted')listen()
+    else hint='Доступ запрещён. Работают стрелки'
+   }catch{if(token===generation)hint='Нет доступа. Работают стрелки'}
+   panel.remove()
+  })
+  button('Позже',false,()=>{panel.remove();hint='Оставлены стрелки'})
+  document.body.append(panel)
+ }
+ function center(){origin=null}
+ window.addEventListener('pagehide',center)
+ document.addEventListener('visibilitychange',()=>{center();stamp=-Infinity})
+ window.LuxTilt={enable,disable,center,status(){return active&&performance.now()-stamp>1000?'Нет сигнала. Работают стрелки':hint},
+ read(level){
+  if(!active||document.hidden||origin===null||performance.now()-stamp>450)return 0
+  const delta=value-origin
+  return Math.sign(delta)*Math.min(1,Math.max(0,Math.abs(delta)-2)/([14,23,34][level]||23))
+ }}
+})()
+;
+
 (() => {
  document.querySelector('meta[name=viewport]').content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover'
  const css=document.createElement('style')
@@ -29,9 +88,41 @@
  const AC=window.AudioContext||window.webkitAudioContext
  if(!AC)return
  let context,master,filter,sourceData=[],buffers=[],voices=[]
+ let soundtrack,themeGain,themeSource,decoding=false,wanted=0,last=-1,stopTimer
+ function updateTheme(){
+  if(!context||!themeGain)return
+  const gain=document.hidden?0:wanted,t=context.currentTime
+  if(gain>0&&!themeSource&&soundtrack&&!decoding){
+   decoding=true
+   const raw=atob(soundtrack),bytes=new Uint8Array(raw.length)
+   for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
+   context.decodeAudioData(bytes.buffer,buffer=>{
+    decoding=false
+    if(!wanted||document.hidden)return
+    themeSource=context.createBufferSource()
+    themeSource.buffer=buffer
+    themeSource.loop=true
+    themeSource.connect(themeGain)
+    themeGain.gain.value=0
+    themeSource.start()
+    last=-1
+    updateTheme()
+   },()=>{decoding=false;soundtrack=null})
+  }
+  if(!themeSource||last===gain)return
+  last=gain
+  clearTimeout(stopTimer)
+  themeGain.gain.setTargetAtTime(gain,t,gain?.18:.065)
+  if(!gain)stopTimer=setTimeout(()=>{
+   if(themeSource&&last===0){themeSource.stop();themeSource.disconnect();themeSource=null}
+  },450)
+ }
  function open(){
   if(!context){
-   context=new AC()
+   try{context=new AC()}catch{return}
+   themeGain=context.createGain()
+   themeGain.gain.value=0
+   themeGain.connect(context.destination)
    master=context.createGain()
    master.gain.value=0
    filter=context.createBiquadFilter()
@@ -40,9 +131,10 @@
    master.connect(filter).connect(context.destination)
   }
   if(context.state!=='running')context.resume().catch(()=>{})
+  updateTheme()
  }
  for(const evt of ['pointerdown','keydown','touchend'])window.addEventListener(evt,open,true)
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&master)master.gain.setTargetAtTime(0,context.currentTime,.015)})
+ document.addEventListener('visibilitychange',()=>{updateTheme();if(document.hidden&&master)master.gain.setTargetAtTime(0,context.currentTime,.015)})
  function sample(id){
   if(buffers[id])return buffers[id]
   const data=sourceData[id]
@@ -52,6 +144,8 @@
   return buffers[id]=b
  }
  window.LuxMotor={
+  track(encoded){soundtrack=encoded;updateTheme()},
+  music(gain){if(gain!==wanted){wanted=gain;updateTheme()}},
   loadPCM(id,b64){
    const data=atob(b64),arr=new Float32Array(data.length/2)
    for(let j=0;j<arr.length;j++){
@@ -80,7 +174,7 @@
     const src=context.createBufferSource(),gain=context.createGain(),pan=context.createPanner()
     pan.panningModel='equalpower'
     pan.distanceModel='inverse'
-    pan.refDistance=slot<2?3:4.5
+    pan.refDistance=(slot<2||slot===6)?3:4.5
     pan.rolloffFactor=1.1
     gain.gain.value=0
     src.buffer=b

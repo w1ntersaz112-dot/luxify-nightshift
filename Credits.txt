@@ -83,14 +83,25 @@ Grozny footprints © OpenStreetMap contributors https://www.openstreetmap.org/co
 
 Heart of Chechnya and Grozny City, generated meshes from © OpenStreetMap contributors. https://www.openstreetmap.org/relation/6012185  Derived data central11.json under ODbL 1.0, local coordinates in metres.
 
-Engine audio edits – Wikimedia Commons, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
-Filtered, cut, looped, pitch-shifted and mixed for game playback. In game order. Chiron substitutes for Tourbillon, CLS for GLE.
-0 Super Cars for you (YouTube) https://commons.wikimedia.org/wiki/File:Lamborghini_Aventador_-_engine_and_exhaust_sound_%28YouTube_oMKxhIcSmZs%29.opus
-1 TvdL Films (YouTube) https://commons.wikimedia.org/wiki/File:Ferrari_458_Speciale_-_engine_and_exhaust_sound_%28YouTube_nltPXKAN6BI%29.opus
-2 mjrk.39 (YouTube) https://commons.wikimedia.org/wiki/File:BMW_M5_F90_-_engine_and_exhaust_sound_%28YouTube_GMtRzIc0tP4%29.opus
-3 aTOz (YouTube) https://commons.wikimedia.org/wiki/File:Bugatti_Chiron_-_engine_and_exhaust_sound_%28YouTube_BtBU0O3j_ZE%29.opus
-4 Alfisti J (YouTube) https://commons.wikimedia.org/wiki/File:McLaren_P1_-_engine_and_exhaust_sound_%28YouTube_M1xuT1ue10c%29.opus
-5 FiExhaust (YouTube) https://commons.wikimedia.org/wiki/File:Mercedes-Benz_CLS_53_AMG_%28C257%29_with_Fi_Exhaust_system_-_engine_and_exhaust_sound_%28YouTube_tElmH2nFwbY%29.opus
-6 DEXi (YouTube) https://commons.wikimedia.org/wiki/File:Mercedes-Benz_G63_-_engine_and_exhaust_sound_%28YouTube_gQpcuxAI_6U%29.opus
+Afterglow — original instrumental music for the Luxify NightShift menu.
+Home background generated for Luxify NightShift. Menu preview images captured in Godot.
 
-V14: Ferrari, Bugatti and G63 steady engine layers resynthesized from recording spectra. Home background generated for Luxify NightShift. Menu preview images captured in Godot.
+Engine recordings, edited for playback with RPM and spatial positioning.
+0 Lamborghini Aventador — Super Cars for you (YouTube), CC BY 3.0
+https://commons.wikimedia.org/wiki/File:Lamborghini_Aventador_-_engine_and_exhaust_sound_%28YouTube_oMKxhIcSmZs%29.opus
+1 Ferrari 458 Italia with Fi Exhaust — FiExhaust (YouTube), CC BY 3.0
+https://commons.wikimedia.org/wiki/File:Ferrari_458_Italia_with_Fi_Exhaust_-_engine_and_exhaust_sound_%28YouTube_bGvBhSWv1dw%29.opus
+2 BMW M5 CS — cold start and acceleration
+https://www.youtube.com/watch?v=ciTlt-nPctU
+https://www.youtube.com/watch?v=pkXdLnQ4Ic0
+3 Bugatti — V16 teaser (The next chapter), before production
+https://newsroom.bugatti.com/en/press-releases/if-comparable-it-is-no-longer-bugatti-the-next-chapter
+https://youtu.be/aO4Q4xt8g9o
+4 McLaren P1 — Alfisti J (YouTube), CC BY 3.0
+https://commons.wikimedia.org/wiki/File:McLaren_P1_-_engine_and_exhaust_sound_%28YouTube_M1xuT1ue10c%29.opus
+5 Mercedes-AMG GLE 53 4MATIC+ — Mercedes-AMG, Start Sport+, Acceleration Sport+ and Acceleration Comfort
+https://www.mercedes-amg.com/en/gle-suv
+6 Mercedes G63 Mansory P920 & GMK P850 in Monaco — Start-Up & Exhaust Sound
+https://www.youtube.com/watch?v=l1SnUSbpjkA
+CC BY 3.0 applies only to the tracks marked above. https://creativecommons.org/licenses/by/3.0/
+The remaining third-party excerpts are for the private build. No redistribution rights are asserted.
